@@ -1,2 +1,2 @@
 # Git-github-learning
-My journey learning git and githubu
+My journey learning git and github
