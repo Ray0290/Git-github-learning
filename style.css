@@ -372,3 +372,48 @@ footer {
         padding: 65px 20px;
     }
 }
+
+/* CONTACT SECTION */
+
+.contact {
+    padding: 100px 20px;
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 20px;
+}
+
+.contact-description {
+    color: #94a3b8;
+    font-size: 17px;
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 15px 32px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.35);
+    transition: 0.3s ease;
+}
+
+.contact-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.5);
+}
+
+.contact-email {
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
