@@ -1,0 +1,36 @@
+
+/* My First Premium Design */
+
+body {
+    background: #0b1020;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 42px;
+    text-shadow: 0 0 15px #38bdf8;
+}
+
+h2 {
+    color: #a5f3fc;
+}
+
+p {
+    color: #cbd5e1;
+    font-size: 18px;
+}
+
+button {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #2563eb80;
+}
