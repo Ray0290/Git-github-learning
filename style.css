@@ -608,3 +608,81 @@ html {
         grid-template-columns: 1fr;
     }
 }
+
+/* WEBSITE-WIDE ANIMATIONS */
+
+/* Smooth transitions */
+a, button, .glass-card,
+.testimonial-card, .faq-container details,
+.contact-button, .nav-button {
+    transition: all 0.35s ease;
+}
+
+/* Navigation hover */
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+/* Button hover */
+.primary-button:hover,
+.nav-button:hover,
+.secondary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+}
+
+/* Feature card hover */
+.glass-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.15);
+}
+
+/* Hero entrance */
+.hero {
+    animation: heroReveal 1s ease both;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section headings */
+.features h2,
+.projects h2,
+.about h2,
+.testimonials h2,
+.faq h2,
+.contact h2 {
+    animation: headingReveal 0.8s ease both;
+}
+
+@keyframes headingReveal {
+    from {
+        opacity: 0;
+        letter-spacing: 2px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: normal;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
