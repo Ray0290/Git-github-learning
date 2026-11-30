@@ -711,16 +711,17 @@ footer {
 
 /* TYPING ANIMATION CURSOR */
 
-
-/* TYPING EFFECT */
+/* FIXED TYPING CURSOR */
 
 #typing-text {
-    display: inline;
+    display: inline !important;
 }
 
-#typing-cursor {
+#typing-text::after {
+    content: "|";
     display: inline;
     color: #087cff;
+    font-weight: bold;
     animation: typingBlink 0.7s step-end infinite;
 }
 
