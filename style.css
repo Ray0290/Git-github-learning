@@ -708,3 +708,18 @@ footer {
         inset 0 0 10px rgba(8, 124, 255, 0.4);
     z-index: 99999;
 }
+
+/* TYPING ANIMATION CURSOR */
+
+.typing-cursor {
+    display: inline-block;
+    color: #087cff;
+    font-weight: bold;
+    animation: typingBlink 0.7s infinite;
+}
+
+@keyframes typingBlink {
+    50% {
+        opacity: 0;
+    }
+}
