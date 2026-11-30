@@ -711,20 +711,17 @@ footer {
 
 /* TYPING ANIMATION CURSOR */
 
-.typing-wrapper {
-    display: inline;
-    white-space: normal;
-}
+
+/* TYPING EFFECT */
 
 #typing-text {
     display: inline;
 }
 
-.typing-cursor {
-    display: inline-block;
+#typing-cursor {
+    display: inline;
     color: #087cff;
-    font-weight: bold;
-    animation: typingBlink 0.7s infinite;
+    animation: typingBlink 0.7s step-end infinite;
 }
 
 @keyframes typingBlink {
