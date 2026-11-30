@@ -689,3 +689,18 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* CUSTOM GLOWING CURSOR */
+
+.custom-cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: #087cff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px #087cff,
+                0 0 35px #087cff;
+    z-index: 99999;
+}
