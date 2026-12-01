@@ -982,29 +982,33 @@ body.light-mode footer {
     }
 }
 
+
 /* =================================
-   OCEAN - 3D HOLOGRAPHIC EXPERIENCE
+   OCEAN - 3D HOLOGRAPHIC EXPERIENCE 2.0
 ================================= */
 
 /* 3D CARD SPACE */
 
 .card-container,
 .project-container,
-.testimonial-container {
+.testimonial-container,
+.faq-container {
     perspective: 1000px;
 }
 
-/* HOLOGRAPHIC GLASS CARDS */
+/* HOLOGRAPHIC CARDS */
 
 .glass-card,
 .project-card,
-.testimonial-card {
+.testimonial-card,
+.faq-container details {
     position: relative;
     transform-style: preserve-3d;
     overflow: hidden;
     will-change: transform;
+
     transition:
-        transform 0.35s ease,
+        transform 0.15s ease-out,
         border-color 0.35s ease,
         box-shadow 0.35s ease;
 }
@@ -1013,24 +1017,32 @@ body.light-mode footer {
 
 .glass-card::before,
 .project-card::before,
-.testimonial-card::before {
+.testimonial-card::before,
+.faq-container details::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 0;
+
     opacity: 0;
+
     background:
         radial-gradient(
             circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-            rgba(56, 189, 248, 0.28),
+            rgba(56, 189, 248, 0.32),
             transparent 55%
         );
+
     transition: opacity 0.3s ease;
 }
 
+/* ACTIVATE HOLOGRAM */
+
 .glass-card:hover::before,
 .project-card:hover::before,
-.testimonial-card:hover::before {
+.testimonial-card:hover::before,
+.faq-container details:hover::before {
     opacity: 1;
 }
 
@@ -1038,22 +1050,30 @@ body.light-mode footer {
 
 body.light-mode .glass-card::before,
 body.light-mode .project-card::before,
-body.light-mode .testimonial-card::before {
+body.light-mode .testimonial-card::before,
+body.light-mode .faq-container details::before {
     background:
         radial-gradient(
             circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-            rgba(8, 124, 255, 0.16),
+            rgba(8, 124, 255, 0.20),
             transparent 55%
         );
 }
 
-/* KEEP CARD CONTENT ABOVE THE LIGHT */
+/* KEEP CONTENT ABOVE HOLOGRAM */
 
 .glass-card > *,
 .project-card > *,
-.testimonial-card > * {
+.testimonial-card > *,
+.faq-container details > * {
     position: relative;
     z-index: 1;
+}
+
+/* SMOOTH FAQ HOLOGRAM */
+
+.faq-container details {
+    transform-origin: center;
 }
 
 /* TABLET FRIENDLY MOTION */
@@ -1061,8 +1081,10 @@ body.light-mode .testimonial-card::before {
 @media (prefers-reduced-motion: reduce) {
     .glass-card,
     .project-card,
-    .testimonial-card {
+    .testimonial-card,
+    .faq-container details {
         transform: none !important;
         will-change: auto;
+        transition: none !important;
     }
 }
