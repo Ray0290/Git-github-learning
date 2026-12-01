@@ -981,3 +981,88 @@ body.light-mode footer {
         transform: rotate(360deg) scale(1);
     }
 }
+
+/* =================================
+   OCEAN - 3D HOLOGRAPHIC EXPERIENCE
+================================= */
+
+/* 3D CARD SPACE */
+
+.card-container,
+.project-container,
+.testimonial-container {
+    perspective: 1000px;
+}
+
+/* HOLOGRAPHIC GLASS CARDS */
+
+.glass-card,
+.project-card,
+.testimonial-card {
+    position: relative;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    will-change: transform;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* HOLOGRAPHIC LIGHT */
+
+.glass-card::before,
+.project-card::before,
+.testimonial-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(56, 189, 248, 0.28),
+            transparent 55%
+        );
+    transition: opacity 0.3s ease;
+}
+
+.glass-card:hover::before,
+.project-card:hover::before,
+.testimonial-card:hover::before {
+    opacity: 1;
+}
+
+/* LIGHT MODE HOLOGRAM */
+
+body.light-mode .glass-card::before,
+body.light-mode .project-card::before,
+body.light-mode .testimonial-card::before {
+    background:
+        radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(8, 124, 255, 0.16),
+            transparent 55%
+        );
+}
+
+/* KEEP CARD CONTENT ABOVE THE LIGHT */
+
+.glass-card > *,
+.project-card > *,
+.testimonial-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* TABLET FRIENDLY MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-card,
+    .project-card,
+    .testimonial-card {
+        transform: none !important;
+        will-change: auto;
+    }
+}
