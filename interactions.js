@@ -34,27 +34,37 @@ function typeHeadline() {
 
 typeHeadline();
 
+
 const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
 
-// Load saved theme
-const savedTheme = localStorage.getItem("oceanTheme");
+// Update theme appearance
+function updateTheme(theme) {
+    if (theme === "light") {
+        document.body.classList.add("light-mode");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+    } else {
+        document.body.classList.remove("light-mode");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+    }
 
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    themeToggle.textContent = "☀️ Light";
-} else {
-    themeToggle.textContent = "🌙 Dark";
+    localStorage.setItem("oceanTheme", theme);
 }
 
-// Switch and save theme
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("light-mode");
+// Load saved theme
+const savedTheme = localStorage.getItem("oceanTheme") || "dark";
+updateTheme(savedTheme);
 
-    if (document.body.classList.contains("light-mode")) {
-        themeToggle.textContent = "☀️ Light";
-        localStorage.setItem("oceanTheme", "light");
-    } else {
-        themeToggle.textContent = "🌙 Dark";
-        localStorage.setItem("oceanTheme", "dark");
-    }
+// Switch theme
+themeToggle.addEventListener("click", () => {
+    const isLight = document.body.classList.contains("light-mode");
+
+    updateTheme(isLight ? "dark" : "light");
+
+    themeIcon.classList.remove("icon-spin");
+    void themeIcon.offsetWidth;
+    themeIcon.classList.add("icon-spin");
 });
