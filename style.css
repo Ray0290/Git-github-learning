@@ -960,3 +960,24 @@ body.light-mode footer {
         border-color 0.4s ease,
         box-shadow 0.4s ease;
 }
+
+/* ANIMATED SUN / MOON ICON */
+
+#themeIcon {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+#themeIcon.icon-spin {
+    animation: themeSpin 0.55s ease;
+}
+
+@keyframes themeSpin {
+    from {
+        transform: rotate(0deg) scale(0.5);
+    }
+
+    to {
+        transform: rotate(360deg) scale(1);
+    }
+}
