@@ -747,3 +747,40 @@ footer {
     background: #087cff;
     transform: translateY(-2px);
 }
+
+/* =================================
+   OCEAN - LIGHT MODE
+================================= */
+
+body.light-mode {
+    background: #f4f8ff;
+    color: #101828;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .logo {
+    color: #101828;
+}
+
+body.light-mode .nav-links a {
+    color: #344054;
+}
+
+body.light-mode .theme-toggle {
+    background: #ffffff;
+    color: #101828;
+    border-color: #d0d5dd;
+}
+
+body.light-mode .theme-toggle:hover {
+    background: #087cff;
+    color: white;
+}
+
+body.light-mode .nav-button {
+    color: white;
+}
