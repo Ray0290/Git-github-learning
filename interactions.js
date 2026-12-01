@@ -90,9 +90,10 @@ if (canHover) {
             const rotateX = ((y - centerY) / centerY) * -7;
             const rotateY = ((x - centerX) / centerX) * 7;
 
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-
+           card.style.setProperty("--mouse-x", `${x}px`);
+card.style.setProperty("--mouse-y", `${y}px`);
+card.style.setProperty("--mouse-position", `${x}px ${y}px`);
+            
             card.style.transform =
                 `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
         });
