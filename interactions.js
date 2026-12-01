@@ -72,7 +72,7 @@ const holographicCards = document.querySelectorAll(
     ".glass-card, .project-card, .testimonial-card, .faq-container details"
 );
 
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const canHover = true;
 
 if (canHover) {
     holographicCards.forEach(card => {
