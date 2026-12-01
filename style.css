@@ -784,3 +784,18 @@ body.light-mode .theme-toggle:hover {
 body.light-mode .nav-button {
     color: white;
 }
+
+/* SMOOTH THEME TRANSITIONS */
+
+body,
+.navbar,
+.logo,
+.nav-links a,
+.nav-button,
+.theme-toggle {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
