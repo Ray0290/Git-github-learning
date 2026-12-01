@@ -23,8 +23,6 @@ body {
    ANIMATED OCEAN BACKGROUND
 ================================= */
 
-/* MOVING OCEAN LIGHTS */
-
 body::before {
     content: "";
     position: fixed;
@@ -50,11 +48,8 @@ body::before {
         );
 
     background-size: 200% 200%;
-
     animation: oceanDrift 18s ease-in-out infinite alternate;
 }
-
-/* FLOATING GLOWING ORB */
 
 body::after {
     content: "";
@@ -73,8 +68,6 @@ body::after {
 
     animation: floatingGlow 14s ease-in-out infinite alternate;
 }
-
-/* OCEAN MOVEMENT */
 
 @keyframes oceanDrift {
     0% {
@@ -104,35 +97,69 @@ body::after {
     }
 }
 
-/* REDUCE MOTION FOR ACCESSIBILITY */
+/* =================================
+   ANIMATIONS
+================================= */
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* NAVIGATION */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Entrance animations must NOT animate transform
+   on holographic cards. JavaScript controls tilt. */
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =================================
+   NAVIGATION
+================================= */
 
 .navbar {
     width: 90%;
     max-width: 1200px;
     margin: 25px auto;
     padding: 18px 25px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     backdrop-filter: blur(20px);
+
     position: relative;
     z-index: 10;
+
     animation: slideDown 0.8s ease;
 }
 
@@ -155,7 +182,7 @@ body::after {
     color: #cbd5e1;
     text-decoration: none;
     font-size: 14px;
-    transition: 0.3s;
+    transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
@@ -169,10 +196,12 @@ body::after {
     border-radius: 10px;
     text-decoration: none;
     font-size: 14px;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
-/* HERO SECTION */
+/* =================================
+   HERO SECTION
+================================= */
 
 .hero {
     min-height: 75vh;
@@ -244,7 +273,9 @@ body::after {
     background: rgba(255,255,255,0.04);
 }
 
-/* FEATURES */
+/* =================================
+   FEATURES
+================================= */
 
 .features {
     padding: 90px 7%;
@@ -271,16 +302,8 @@ body::after {
     background: rgba(255,255,255,0.055);
     border-radius: 22px;
     backdrop-filter: blur(20px);
-    transition: transform 0.35s ease,
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
-    animation: fadeUp 1s ease both;
-}
 
-.glass-card:hover {
-    transform: translateY(-10px);
-    border-color: #38bdf8;
-    box-shadow: 0 15px 40px rgba(56,189,248,0.12);
+    animation: cardFadeIn 1s ease both;
 }
 
 .card-icon {
@@ -298,7 +321,9 @@ body::after {
     font-size: 14px;
 }
 
-/* ABOUT */
+/* =================================
+   ABOUT
+================================= */
 
 .about {
     text-align: center;
@@ -312,97 +337,9 @@ body::after {
     font-size: 17px;
 }
 
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    color: #64748b;
-    font-size: 13px;
-}
-
-/* HOVER EFFECTS */
-
-.primary-button:hover,
-.nav-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 30px rgba(56,189,248,0.5);
-}
-
-.secondary-button:hover {
-    background: rgba(56,189,248,0.12);
-    border-color: #38bdf8;
-    transform: translateY(-4px);
-}
-
-/* ANIMATIONS */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 700px) {
-
-    .navbar {
-        width: 94%;
-        padding: 15px;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 20px;
-    }
-
-    .nav-button {
-        padding: 8px 13px;
-    }
-
-    .hero {
-        min-height: 65vh;
-        padding: 70px 18px;
-    }
-
-    .hero h1 {
-        letter-spacing: -1px;
-    }
-
-    .card-container {
-        grid-template-columns: 1fr;
-    }
-
-    .features {
-        padding: 65px 20px;
-    }
-}
-
-/* TESTIMONIALS SECTION */
+/* =================================
+   TESTIMONIALS
+================================= */
 
 .testimonials {
     padding: 90px 7%;
@@ -423,13 +360,6 @@ footer {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 22px;
     backdrop-filter: blur(20px);
-    transition: 0.35s ease;
-}
-
-.testimonial-card:hover {
-    transform: translateY(-10px);
-    border-color: #38bdf8;
-    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.12);
 }
 
 .testimonial-card p {
@@ -448,64 +378,78 @@ footer {
     font-size: 13px;
 }
 
-/* MOBILE TESTIMONIALS */
+/* =================================
+   PROJECTS SHOWCASE
+================================= */
 
-@media (max-width: 700px) {
-    .testimonial-container {
-        grid-template-columns: 1fr;
-    }
-
-    .testimonials {
-        padding: 65px 20px;
-    }
+.projects {
+    padding: 100px 7%;
+    text-align: center;
 }
 
-/* CONTACT SECTION */
+.projects h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 18px;
+}
 
-.contact {
-    padding: 100px 20px;
-    text-align: center;
-    max-width: 850px;
+.projects-description {
+    color: #94a3b8;
+    font-size: 16px;
+    max-width: 550px;
+    margin: 0 auto 45px;
+    line-height: 1.8;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1150px;
     margin: auto;
 }
 
-.contact h2 {
-    font-size: clamp(30px, 5vw, 46px);
-    margin-bottom: 20px;
+.project-card {
+    padding: 38px 28px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    backdrop-filter: blur(20px);
+
+    animation: cardFadeIn 0.8s ease both;
 }
 
-.contact-description {
+.project-icon {
+    font-size: 42px;
+    margin-bottom: 22px;
+}
+
+.project-card h3 {
+    color: #f8fafc;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
     color: #94a3b8;
-    font-size: 17px;
-    max-width: 550px;
-    margin: 0 auto 30px;
-}
-
-.contact-button {
-    display: inline-block;
-    padding: 15px 32px;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #2563eb, #06b6d4);
-    box-shadow: 0 0 25px rgba(37, 99, 235, 0.35);
-    transition: 0.3s ease;
-}
-
-.contact-button:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 35px rgba(56, 189, 248, 0.5);
-}
-
-.contact-email {
-    margin-top: 22px;
-    color: #64748b;
     font-size: 14px;
-    overflow-wrap: anywhere;
+    line-height: 1.8;
+    margin-bottom: 22px;
 }
 
-/* PREMIUM FAQ SECTION */
+.project-tag {
+    display: inline-block;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =================================
+   FAQ
+================================= */
 
 .faq {
     padding: 100px 7%;
@@ -531,12 +475,6 @@ footer {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     backdrop-filter: blur(20px);
-    transition: 0.3s ease;
-}
-
-.faq-container details:hover {
-    border-color: #38bdf8;
-    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.12);
 }
 
 .faq-container summary {
@@ -575,123 +513,84 @@ footer {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* MOBILE FAQ */
+/* =================================
+   CONTACT
+================================= */
 
-@media (max-width: 700px) {
-    .faq {
-        padding: 70px 20px;
-    }
-
-    .faq-container details {
-        padding: 21px;
-    }
-
-    .faq-container summary {
-        font-size: 15px;
-    }
-}
-
-/* PROJECTS SHOWCASE */
-
-.projects {
-    padding: 100px 7%;
+.contact {
+    padding: 100px 20px;
     text-align: center;
-}
-
-.projects h2 {
-    font-size: clamp(30px, 5vw, 46px);
-    margin-bottom: 18px;
-}
-
-.projects-description {
-    color: #94a3b8;
-    font-size: 16px;
-    max-width: 550px;
-    margin: 0 auto 45px;
-    line-height: 1.8;
-}
-
-.project-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1150px;
+    max-width: 850px;
     margin: auto;
 }
 
-.project-card {
-    padding: 38px 28px;
-    text-align: left;
-    background: rgba(255, 255, 255, 0.055);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 22px;
-    backdrop-filter: blur(20px);
-    transition: 0.4s ease;
-    animation: projectFade 0.8s ease both;
+.contact h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 20px;
 }
 
-.project-card:hover {
-    transform: translateY(-12px) scale(1.02);
-    border-color: #38bdf8;
-    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.18);
-}
-
-.project-icon {
-    font-size: 42px;
-    margin-bottom: 22px;
-}
-
-.project-card h3 {
-    color: #f8fafc;
-    font-size: 21px;
-    margin-bottom: 15px;
-}
-
-.project-card p {
+.contact-description {
     color: #94a3b8;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 22px;
+    font-size: 17px;
+    max-width: 550px;
+    margin: 0 auto 30px;
 }
 
-.project-tag {
+.contact-button {
     display: inline-block;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-    padding: 8px 13px;
-    border-radius: 30px;
-    font-size: 12px;
+    padding: 15px 32px;
+    color: white;
+    text-decoration: none;
     font-weight: bold;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.35);
+    transition: 0.3s ease;
 }
 
-/* PROJECT ANIMATION */
-
-@keyframes projectFade {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.contact-email {
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-/* MOBILE PROJECTS */
+/* =================================
+   FOOTER
+================================= */
 
-@media (max-width: 700px) {
-    .projects {
-        padding: 70px 20px;
-    }
-
-    .project-container {
-        grid-template-columns: 1fr;
-    }
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #64748b;
+    font-size: 13px;
 }
 
+/* =================================
+   HOVER EFFECTS
+================================= */
 
-/* PREMIUM CUSTOM CURSOR */
+.primary-button:hover,
+.nav-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(56,189,248,0.5);
+}
+
+.secondary-button:hover {
+    background: rgba(56,189,248,0.12);
+    border-color: #38bdf8;
+    transform: translateY(-4px);
+}
+
+.contact-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.5);
+}
+
+/* =================================
+   CUSTOM CURSOR
+================================= */
 
 .custom-cursor {
     position: fixed;
@@ -701,17 +600,20 @@ footer {
     border-radius: 50%;
     background: rgba(8, 124, 255, 0.12);
     pointer-events: none;
+
     transform: translate(-50%, -50%);
+
     box-shadow:
         0 0 10px #087cff,
         0 0 25px rgba(8, 124, 255, 0.7),
         inset 0 0 10px rgba(8, 124, 255, 0.4);
+
     z-index: 99999;
 }
 
-/* TYPING ANIMATION CURSOR */
-
-/* FIXED TYPING CURSOR */
+/* =================================
+   TYPING ANIMATION CURSOR
+================================= */
 
 #typing-text {
     display: inline !important;
@@ -728,5 +630,387 @@ footer {
 @keyframes typingBlink {
     50% {
         opacity: 0;
+    }
+}
+
+/* =================================
+   DARK / LIGHT MODE BUTTON
+================================= */
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: #087cff;
+    transform: translateY(-2px);
+}
+
+#themeIcon {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+#themeIcon.icon-spin {
+    animation: themeSpin 0.55s ease;
+}
+
+@keyframes themeSpin {
+    from {
+        transform: rotate(0deg) scale(0.5);
+    }
+
+    to {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* =================================
+   GLOBAL THEME TRANSITIONS
+================================= */
+
+body,
+.navbar,
+.logo,
+.nav-links a,
+.nav-button,
+.theme-toggle {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+body.light-mode {
+    background: #f4f8ff;
+    color: #101828;
+}
+
+body.light-mode::before {
+    opacity: 0.35;
+}
+
+body.light-mode::after {
+    opacity: 0.08;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+body.light-mode .logo {
+    color: #101828;
+}
+
+body.light-mode .nav-links a {
+    color: #334155;
+}
+
+body.light-mode .nav-links a:hover {
+    color: #087cff;
+}
+
+body.light-mode .theme-toggle {
+    background: #ffffff;
+    color: #101828;
+    border-color: #d0d5dd;
+}
+
+body.light-mode .theme-toggle:hover {
+    background: #087cff;
+    color: white;
+}
+
+body.light-mode .nav-button {
+    color: white;
+}
+
+body.light-mode .hero-description {
+    color: #475569;
+}
+
+body.light-mode .secondary-button {
+    color: #1e293b;
+    background: rgba(255, 255, 255, 0.65);
+    border-color: rgba(15, 23, 42, 0.15);
+}
+
+body.light-mode .secondary-button:hover {
+    background: #e0f2fe;
+}
+
+body.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+}
+
+body.light-mode .glass-card h3 {
+    color: #0f172a;
+}
+
+body.light-mode .glass-card p {
+    color: #475569;
+}
+
+body.light-mode .about p {
+    color: #475569;
+}
+
+body.light-mode .testimonial-card {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+}
+
+body.light-mode .testimonial-card p {
+    color: #475569;
+}
+
+body.light-mode .testimonial-card h3 {
+    color: #087cff;
+}
+
+body.light-mode .testimonial-card span {
+    color: #64748b;
+}
+
+body.light-mode .projects-description {
+    color: #475569;
+}
+
+body.light-mode .project-card {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+}
+
+body.light-mode .project-card h3 {
+    color: #0f172a;
+}
+
+body.light-mode .project-card p {
+    color: #475569;
+}
+
+body.light-mode .project-tag {
+    background: rgba(8, 124, 255, 0.09);
+    color: #087cff;
+}
+
+body.light-mode .contact-description {
+    color: #475569;
+}
+
+body.light-mode .contact-email {
+    color: #64748b;
+}
+
+body.light-mode .faq-container details {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.03);
+}
+
+body.light-mode .faq-container summary {
+    color: #0f172a;
+}
+
+body.light-mode .faq-container details p {
+    color: #475569;
+    border-color: rgba(15, 23, 42, 0.10);
+}
+
+body.light-mode footer {
+    color: #64748b;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+/* =================================
+   3D HOLOGRAPHIC EXPERIENCE
+================================= */
+
+/* 3D CARD SPACE */
+
+.card-container,
+.project-container,
+.testimonial-container,
+.faq-container {
+    perspective: 1000px;
+}
+
+/* HOLOGRAPHIC CARDS */
+
+.glass-card,
+.project-card,
+.testimonial-card,
+.faq-container details {
+    position: relative;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    will-change: transform;
+
+    transition:
+        transform 0.15s ease-out,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* HOLOGRAPHIC LIGHT */
+
+.glass-card::before,
+.project-card::before,
+.testimonial-card::before,
+.faq-container details::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(56, 189, 248, 0.32),
+            transparent 55%
+        );
+
+    transition: opacity 0.3s ease;
+}
+
+/* ACTIVATE HOLOGRAM */
+
+.glass-card:hover::before,
+.project-card:hover::before,
+.testimonial-card:hover::before,
+.faq-container details:hover::before {
+    opacity: 1;
+}
+
+/* LIGHT MODE HOLOGRAM */
+
+body.light-mode .glass-card::before,
+body.light-mode .project-card::before,
+body.light-mode .testimonial-card::before,
+body.light-mode .faq-container details::before {
+    background:
+        radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(8, 124, 255, 0.20),
+            transparent 55%
+        );
+}
+
+/* KEEP CONTENT ABOVE HOLOGRAM */
+
+.glass-card > *,
+.project-card > *,
+.testimonial-card > *,
+.faq-container details > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* FAQ TILT ORIGIN */
+
+.faq-container details {
+    transform-origin: center;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        width: 94%;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .nav-button {
+        padding: 8px 13px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 70px 18px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .card-container,
+    .testimonial-container,
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .features,
+    .testimonials,
+    .projects {
+        padding: 65px 20px;
+    }
+
+    .faq {
+        padding: 70px 20px;
+    }
+
+    .faq-container details {
+        padding: 21px;
+    }
+
+    .faq-container summary {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .glass-card,
+    .project-card,
+    .testimonial-card,
+    .faq-container details {
+        will-change: auto;
     }
 }
