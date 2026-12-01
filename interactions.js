@@ -68,3 +68,41 @@ themeToggle.addEventListener("click", () => {
     void themeIcon.offsetWidth;
     themeIcon.classList.add("icon-spin");
 });
+
+/* =================================
+   OCEAN - 3D HOLOGRAPHIC CARDS
+================================= */
+
+const holographicCards = document.querySelectorAll(
+    ".glass-card, .project-card, .testimonial-card"
+);
+
+holographicCards.forEach(card => {
+
+    card.addEventListener("pointermove", (event) => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+
+        card.style.transform =
+            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+        card.style.setProperty("--mouse-x", "50%");
+        card.style.setProperty("--mouse-y", "50%");
+    });
+
+});
