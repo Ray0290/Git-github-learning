@@ -278,11 +278,9 @@ body::after {
 }
 
 .glass-card:hover {
-    transform: translateY(-10px);
     border-color: #38bdf8;
     box-shadow: 0 15px 40px rgba(56,189,248,0.12);
 }
-
 .card-icon {
     font-size: 38px;
     margin-bottom: 15px;
@@ -631,7 +629,6 @@ footer {
 }
 
 .project-card:hover {
-    transform: translateY(-12px) scale(1.02);
     border-color: #38bdf8;
     box-shadow: 0 15px 40px rgba(56, 189, 248, 0.18);
 }
