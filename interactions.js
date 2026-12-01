@@ -33,3 +33,28 @@ function typeHeadline() {
 }
 
 typeHeadline();
+
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+const savedTheme = localStorage.getItem("oceanTheme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "☀️ Light";
+} else {
+    themeToggle.textContent = "🌙 Dark";
+}
+
+// Switch and save theme
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+        themeToggle.textContent = "☀️ Light";
+        localStorage.setItem("oceanTheme", "light");
+    } else {
+        themeToggle.textContent = "🌙 Dark";
+        localStorage.setItem("oceanTheme", "dark");
+    }
+});
