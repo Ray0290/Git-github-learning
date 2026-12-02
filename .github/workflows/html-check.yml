@@ -15,7 +15,7 @@ jobs:
 
       - name: Check index.html
         run: |
-         if [ -f fake-index.html ]; then
+         if [ -f index.html ]; then
             echo "SUCCESS: index.html exists!"
           else
             echo "ERROR: index.html is missing!"
