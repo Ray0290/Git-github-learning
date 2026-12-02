@@ -1,0 +1,23 @@
+
+name: Website HTML Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-website:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Check index.html
+        run: |
+          if [ -f index.html ]; then
+            echo "SUCCESS: index.html exists!"
+          else
+            echo "ERROR: index.html is missing!"
+            exit 1
+          fi
