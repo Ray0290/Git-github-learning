@@ -1,1 +1,47 @@
 
+name: Ocean Website Quality Checks
+
+on:
+  push:
+    branches:
+      - main
+      - feature/github-actions-level-2
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  website-quality:
+    name: Website Quality Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Check website entry point
+        run: |
+          if [ ! -s index.html ]; then
+            echo "ERROR: index.html is missing or empty!"
+            exit 1
+          fi
+          echo "SUCCESS: Website entry point found!"
+
+      - name: Check for merge conflict markers
+        run: |
+          if git grep -n -E '^(<<<<<<< |=======|>>>>>>> )' -- '*.html' '*.css' '*.js'; then
+            echo "ERROR: Merge conflict markers detected!"
+            exit 1
+          fi
+          echo "SUCCESS: No merge conflict markers found!"
+
+      - name: Check Git whitespace errors
+        run: |
+          git diff --check
+          echo "SUCCESS: No whitespace errors!"
+          
+      - name: Quality checks completed
+        run: echo "OCEAN WEBSITE QUALITY CHECKS PASSED!"
